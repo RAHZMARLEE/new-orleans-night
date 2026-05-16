@@ -1,0 +1,465 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: black;
+    color: white;
+    font-family: 'Arial',Arial, Helvetica, sans-serif;
+}
+
+/* NAVBAR */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 25px 60px;
+
+    position: fixed;
+    width: 100%;
+
+    background: rgba(0,0,0,0.4);
+
+    backdrop-filter: blur(10px);
+}
+
+/* NAVBAR SCROLL EFFECT */
+
+nav.scrolled {
+
+    padding: 15px 60px;
+
+    background: rgba(0,0,0,0.9);
+
+    box-shadow:
+    0 0 20px rgba(0,255,255,0.2);
+
+    transition: 0.4s;
+
+}
+
+.logo {
+    color: cyan;
+    letter-spacing: 3px;
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+
+    list-style: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+
+    transition: 0.3s;
+
+}
+
+nav a:hover {
+    color: cyan;
+}
+
+/* HERO SECTION */
+
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.6),
+        rgba(0,0,0,0.8)
+    ),
+
+    url("https://images.unsplash.com/photo-1515894203077-6bcf47b8c4c?q=80&w=1974&auto=format&fit=crop");
+
+    background-size: cover;
+    background-position: center;
+
+    position: relative;
+    z-index: 2;
+
+    transition: background-position 0.2s;
+}
+
+.hero-content h2 {
+    font-size: 5rem;
+
+    color: cyan;
+
+    text-shadow:
+    0 0 10px cyan,
+    0 0 20px cyan,
+    0 0 40px cyan;
+
+    margin-bottom: 20px;
+}
+.hero-content p {
+    font-size: 1.2rem;
+
+    max-width: 700px;
+
+    margin-bottom: 30px;
+
+    line-height: 1.7;
+}
+
+button {
+    padding: 15px 40px;
+
+    border: none;
+
+    background: cyan;
+    color: black;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+
+    box-shadow:
+    0 0 10px cyan,
+    0 0 30px cyan;
+}
+
+/* Cards Section */
+
+.cards {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+
+    padding: 100px 50px;
+
+    background: #050505;
+
+    flex-wrap: wrap;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+.card {
+    width: 300px;
+
+    padding: 30px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    backdrop-filter: blur(10px);
+
+    border-radius: 20px;
+
+    transition: 0.5s;
+
+    box-shadow:
+    0 0 20px rgba(0, 255, 255, 0.1);
+
+
+
+}
+
+.card:hover {
+    transform: translateY(-10px);
+
+    box-shadow:
+    0 0 20px cyan,
+    0 0 40px cyan;
+}
+
+.card h3 {
+    color: cyan;
+
+    margin-bottom: 20px;
+
+    font-size: 1.5rem;
+
+    
+}
+
+.card p {
+    line-height: 1.7;
+
+    color: #ccc;
+}
+
+/* SCROLL ANIMATION */
+
+.hidden {
+    opacity: 0;
+
+    transform: translateY(100px);
+    transition: all 1s;
+}
+
+.show {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+/* CURSOR GLOW */
+
+.cursor-glow {
+    width: 300px;
+    height: 300px;
+
+    background: radial-gradient (
+        circle,
+        rgba(0,255,255,0.25),
+        transparent 70%
+    );
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    pointer-events: none;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 9999;
+
+    mix-blend-mode: screen;
+}
+
+/* RAIN EFFECT */
+
+.rain {
+    position: fixed;
+
+    width: 100%;
+    height: 100%;
+
+    top: 0;
+    left: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 1;
+}
+
+.drop {
+    position: absolute;
+
+    bottom: 100%;
+
+    width: 2px;
+    height: 80px;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0,255,255,0.5)
+    );
+
+    animation: rainFall linear infinite;
+}
+
+@keyframes rainFall {
+    to {
+        transform: translateY(120vh);
+    }
+}
+
+/* PARTICLES */
+
+.particles {
+    position: fixed;
+
+    width: 100%;
+    height: 100%;
+
+    top: 0;
+    left: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    background: cyan;
+
+    border-radius: 50%;
+
+    animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+    to {
+        transform: translateY(100vh);
+    }
+    to {
+        transform: translateY(-100vh);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+    nav {
+        padding: 20px;
+
+        flex-direction: column;
+
+        gap: 20px;
+    }
+
+    nav ul {
+        gap: 15px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+    }
+
+    .hero-content h2 {
+        font-size: 2.5rem;
+
+        padding: 0 20px;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+
+        padding: 0 20px;
+    }
+
+    button {
+        width: 80%;
+    }
+
+    .cards {
+        flex-direction: column;
+
+        padding: 50px 20px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .cursor-glow {
+        display: none;
+    }
+}
+
+/* LOADER */
+
+.loader {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: black;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+
+    transition: opacity 1.5s ease;
+}
+
+.loader h1 {
+    color: cyan;
+
+    font-size: 3rem;
+
+    text-shadow:
+    0 0 10px cyan,
+    0 0 20px cyan,
+    0 0 40px cyan;
+
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%{
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+
+        pointer-events: none;
+    }
+}
+
+#music-btn {
+    position: fixed;
+
+    bottom: 30px;
+    right: 30px;
+
+    padding: 15px 20px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background: rgba(0,255,255,0.15);
+
+    color: cyan;
+
+    font-weight: bold;
+
+    backdrop-filter: blur(10px);
+
+    cursor: pointer;
+
+    z-index: 9999;
+
+    transition: 0.3s;
+
+    box-shadow:
+    0 0 10px rgba(0,255,255,0.3);
+}
+
+#music-btn:hover {
+
+    transform: scale(1.1);
+
+    box-shadow:
+    0 0 20px cyan,
+    0 0 40px cyan;
+}
